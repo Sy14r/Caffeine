@@ -1,0 +1,12 @@
+#custom-caffeinate {
+  min-width: 12px;
+  margin: 0 7.5px;
+}
+
+#custom-caffeinate.decaffeinated {
+  opacity: 0.5;
+}
+
+#custom-caffeinate.caffeinated {
+  opacity: 1;
+}

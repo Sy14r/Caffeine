@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# Caffeinate - Toggle idle inhibition (sleep/lock prevention)
+# When caffeinated: hypridle is stopped, system won't sleep or lock
+# When decaffeinated: hypridle is running, normal power management
+
+if pgrep -x hypridle >/dev/null; then
+  # Currently decaffeinated -> become caffeinated
+  pkill -x hypridle
+  notify-send -i dialog-information "Caffeinated ☕" "System will not sleep or lock"
+else
+  # Currently caffeinated -> become decaffeinated
+  uwsm-app -- hypridle >/dev/null 2>&1 &
+  notify-send -i dialog-information "Decaffeinated" "Normal sleep and lock behavior restored"
+fi
+
+# Signal waybar to update the caffeinate module
+pkill -RTMIN+9 waybar

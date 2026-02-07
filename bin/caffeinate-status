@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Caffeinate status script for Waybar
+# Outputs JSON: text (icon), tooltip, class
+# Uses Nerd Font coffee icon (nf-fa-coffee U+F0F4)
+# hypridle running = decaffeinated (cold coffee)
+# hypridle stopped = caffeinated (hot coffee)
+
+ICON=$'\uf0f4'
+
+if pgrep -x hypridle >/dev/null; then
+  echo "{\"text\": \"$ICON\", \"tooltip\": \"Decaffeinated\\nSystem will sleep and lock normally\\nClick to caffeinate\", \"class\": \"decaffeinated\"}"
+else
+  echo "{\"text\": \"$ICON\", \"tooltip\": \"Caffeinated!\\nSystem will NOT sleep or lock\\nClick to decaffeinate\", \"class\": \"caffeinated\"}"
+fi

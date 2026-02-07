@@ -1,0 +1,9 @@
+{
+  "custom/caffeinate": {
+    "exec": "caffeinate-status",
+    "return-type": "json",
+    "signal": 9,
+    "interval": 30,
+    "on-click": "caffeinate-toggle"
+  }
+}
