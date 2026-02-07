@@ -12,15 +12,15 @@ The coffee cup icon in your waybar tells you the current state at a glance:
 ## Install
 
 ```sh
-git clone <repo-url> ~/Projects/Caffeinate
-cd ~/Projects/Caffeinate
+git clone <repo-url> ./Caffeinate
+cd ./Caffeinate
 ./install.sh
 ```
 
 ## Uninstall
 
 ```sh
-cd ~/Projects/Caffeinate
+cd ./Caffeinate
 ./uninstall.sh
 ```
 
